@@ -1,0 +1,167 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Smart Finance Tracker - Pro</title>
+
+  <link rel="stylesheet" href="style.css" />
+  <meta name="theme-color" content="#0a0a0a" />
+  <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+</head>
+<body data-theme="dark">
+  <div class="app">
+    <!-- Left: Greeting / Hero -->
+    <div class="hero-section">
+      <div class="hero-content">
+        <h1 class="hero-title">Finance Pro</h1>
+        <p class="hero-subtitle">Enterprise-grade tracking with smart insights</p>
+
+        <div class="hero-stats">
+          <div class="stat">
+            <span id="quick-balance">$0</span>
+            <small>Current Balance</small>
+          </div>
+        </div>
+
+        <div class="hero-features">
+          <span>🤖 Smart Categories</span>
+          <span>📊 Monthly Charts</span>
+          <span>💾 Auto Save</span>
+        </div>
+
+        <button id="theme-toggle" class="theme-toggle" title="Toggle Theme">🌙</button>
+      </div>
+    </div>
+
+    <!-- Right: Tracker -->
+    <div class="tracker-section">
+      <!-- Summary cards -->
+      <div class="summary-cards">
+        <div class="card income-card">
+          <h3>Income</h3>
+          <span id="total-income">$0.00</span>
+        </div>
+        <div class="card expense-card">
+          <h3>Expenses</h3>
+          <span id="total-expense">$0.00</span>
+        </div>
+        <div class="card balance-card">
+          <h3>Balance</h3>
+          <span id="balance">$0.00</span>
+        </div>
+        <div class="card budget-card">
+          <h3>Budget Goal</h3>
+          <span id="budget-goal">$5,000</span>
+          <small id="budget-progress">0%</small>
+        </div>
+      </div>
+
+      <!-- Forms -->
+      <div class="forms-container">
+        <!-- Income -->
+        <div class="form-card">
+          <h3>Add Income</h3>
+          <form id="income-form">
+            <input
+              type="text"
+              id="income-text"
+              placeholder="Salary, Bonus..."
+              required
+            />
+            <input
+              type="text"
+              id="income-category"
+              placeholder="Category (e.g. Salary, Freelance)"
+              required
+            />
+            <input
+              type="number"
+              id="income-amount"
+              placeholder="Amount"
+              min="0"
+              step="0.01"
+              required
+            />
+            <button type="submit">Add Income</button>
+          </form>
+        </div>
+
+        <!-- Expense -->
+        <div class="form-card">
+          <h3>Add Expense</h3>
+          <form id="expense-form">
+            <input
+              type="text"
+              id="expense-text"
+              placeholder="Groceries, Rent..."
+              required
+            />
+            <input
+              type="text"
+              id="expense-category"
+              placeholder="Category (e.g. Food, Rent)"
+              required
+            />
+            <input
+              type="number"
+              id="expense-amount"
+              placeholder="Amount"
+              min="0"
+              step="0.01"
+              required
+            />
+            <button type="submit">Add Expense</button>
+          </form>
+        </div>
+      </div>
+
+      <!-- Action buttons -->
+      <div class="action-buttons">
+        <button id="show-chart-btn">📊 Monthly Chart</button>
+        <button id="export-btn">📤 Export CSV</button>
+        <button id="filter-btn">🔍 Filter</button>
+        <select id="category-filter" style="display: none;">
+          <option value="all">All Categories</option>
+        </select>
+        <button id="clear-all-btn">🗑️ Clear All</button>
+      </div>
+
+      <!-- History -->
+      <div class="history-section">
+        <div class="history-header">
+          <h3>Recent Transactions</h3>
+          <div>
+            <input
+              id="search-input"
+              type="text"
+              placeholder="🔍 Search..."
+              class="search-input"
+            />
+            <span id="transaction-count">0 items</span>
+          </div>
+        </div>
+
+        <div class="history-list" id="transaction-list">
+          <!-- Filled by JS -->
+        </div>
+
+        <div id="budget-alert" class="alert hidden"></div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Chart Modal -->
+  <div id="chart-modal" class="modal">
+    <div class="modal-content">
+      <div class="modal-header">
+        <h3>Monthly Analysis</h3>
+        <button id="close-chart">&times;</button>
+      </div>
+      <canvas id="monthly-chart"></canvas>
+    </div>
+  </div>
+
+  <script src="script.js"></script>
+</body>
+</html>
